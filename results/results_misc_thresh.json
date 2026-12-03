@@ -1,0 +1,6 @@
+{
+  "seg": {
+    "otsu_threshold": 0.416015625,
+    "graphcut_lambda": 0.6
+  }
+}

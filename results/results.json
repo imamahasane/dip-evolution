@@ -1,0 +1,225 @@
+{
+  "enhance": {
+    "image": "skimage coffee 400x600, synthetic low light",
+    "crop": [
+      200,
+      30,
+      128,
+      128
+    ],
+    "methods": {
+      "low": {
+        "era": 0,
+        "psnr": 8.62612709470913,
+        "ssim": 0.28443490283932776,
+        "note": "synthetic: 2-6% of normal light, Poisson + read noise",
+        "psnr_gtmean": 18.924988799239614,
+        "mean": 0.09284628544352692
+      },
+      "low_scaled": {
+        "era": 0,
+        "psnr": 18.924988799239614,
+        "ssim": 0.38976737717851256,
+        "note": "input multiplied by one constant (mean matched)",
+        "psnr_gtmean": 18.911729430772304,
+        "mean": 0.3856567146386389
+      },
+      "he": {
+        "era": 1,
+        "psnr": 16.836644022887917,
+        "ssim": 0.4058463948465391,
+        "note": "global HE on V channel",
+        "psnr_gtmean": 17.05899672326906,
+        "mean": 0.316705871459695
+      },
+      "gamma": {
+        "era": 1,
+        "psnr": 14.45973523550538,
+        "ssim": 0.38851668792829513,
+        "note": "gamma 0.4",
+        "psnr_gtmean": 15.243213409405056,
+        "mean": 0.32945575419942347
+      },
+      "clahe": {
+        "era": 1,
+        "psnr": 11.427699744386322,
+        "ssim": 0.46135158529393977,
+        "note": "CLAHE on L, clip 3, 8x8 tiles",
+        "psnr_gtmean": 16.253626171538414,
+        "mean": 0.20523540849673202
+      },
+      "homomorphic": {
+        "era": 1,
+        "psnr": 13.979593130964753,
+        "ssim": 0.3838208794858147,
+        "note": "gamma_L 0.5, gamma_H 1.6, D0 20",
+        "psnr_gtmean": 15.738564582949744,
+        "mean": 0.2775779211416242
+      },
+      "msr": {
+        "era": 2,
+        "psnr": 7.391420849889578,
+        "ssim": 0.31427610889532387,
+        "note": "MSR, sigmas 15/80/250, percentile stretch",
+        "psnr_gtmean": 12.760670301115507,
+        "mean": 0.7221520899821469
+      },
+      "lime": {
+        "era": 2,
+        "psnr": 15.127119720460914,
+        "ssim": 0.36107455969904473,
+        "note": "LIME re-implementation, alpha 0.15, gamma 0.8",
+        "psnr_gtmean": 15.246092286393324,
+        "mean": 0.40253511959051064
+      },
+      "lime_bm3d": {
+        "era": 2,
+        "psnr": 16.150997391591886,
+        "ssim": 0.6087855020082792,
+        "note": "LIME then BM3D on RGB, sigma 0.08 (simplified: the LIME paper denoises Y only and blends with T)",
+        "psnr_gtmean": 16.205392572759138,
+        "mean": 0.4025358213347614
+      },
+      "zerodce": {
+        "era": 3,
+        "psnr": 15.370995010373052,
+        "ssim": 0.3976987614503613,
+        "note": "official Zero-DCE weights (Epoch99)",
+        "psnr_gtmean": 16.440177865321047,
+        "mean": 0.3247151977052576
+      },
+      "zerodce_dncnn": {
+        "era": 3,
+        "psnr": 16.727219345609935,
+        "ssim": 0.6824544928779034,
+        "note": "Zero-DCE then DnCNN colour-blind",
+        "psnr_gtmean": 19.436611467928472,
+        "mean": 0.3246713882830149
+      }
+    }
+  },
+  "denoise_s25": {
+    "image": "skimage camera 512x512",
+    "sigma": 25,
+    "crop": [
+      60,
+      190,
+      128,
+      128
+    ],
+    "methods": {
+      "gaussian": {
+        "era": 1,
+        "psnr": 27.338725600448,
+        "ssim": 0.6378440986751697,
+        "lpips": 0.46227705478668213,
+        "seconds": 0.001,
+        "note": "sigma=1.0 px (best PSNR of a grid)"
+      },
+      "median": {
+        "era": 1,
+        "psnr": 26.32284176839147,
+        "ssim": 0.6109906525143681,
+        "lpips": 0.41560080647468567,
+        "seconds": 0.001,
+        "note": "5x5 window (best PSNR of a grid)"
+      },
+      "noisy": {
+        "era": 0,
+        "psnr": 20.587484679660697,
+        "ssim": 0.30110975887871966,
+        "lpips": 0.6458635926246643,
+        "seconds": 0.0,
+        "note": "input: Gaussian noise sigma=25/255"
+      },
+      "bilateral": {
+        "era": 2,
+        "psnr": 26.881135247512074,
+        "ssim": 0.5717837334094966,
+        "lpips": 0.3976164758205414,
+        "seconds": 0.009,
+        "note": "d=9, sigma_r=0.15, sigma_s=3 (at the edge of the grid)"
+      },
+      "tv": {
+        "era": 2,
+        "psnr": 28.86240829521548,
+        "ssim": 0.763387324395662,
+        "lpips": 0.30321329832077026,
+        "seconds": 0.34,
+        "note": "Chambolle TV, weight=0.08"
+      },
+      "wavelet": {
+        "era": 2,
+        "psnr": 27.004803355676877,
+        "ssim": 0.6332337898955345,
+        "lpips": 0.3973938822746277,
+        "seconds": 0.008,
+        "note": "BayesShrink, soft threshold"
+      },
+      "nlm": {
+        "era": 2,
+        "psnr": 29.13142602672866,
+        "ssim": 0.7722629508056016,
+        "lpips": 0.2231251448392868,
+        "seconds": 0.6,
+        "note": "7x7 patches, 21x21 search, h=0.6*sigma (at the edge of the grid)"
+      },
+      "bm3d": {
+        "era": 2,
+        "psnr": 29.921607427117564,
+        "ssim": 0.8078997433770094,
+        "lpips": 0.21208664774894714,
+        "seconds": 13.135,
+        "note": "reference implementation (pip bm3d), true sigma given"
+      },
+      "dncnn": {
+        "era": 3,
+        "psnr": 30.332102294178203,
+        "ssim": 0.8319927201027377,
+        "lpips": 0.16013406217098236,
+        "seconds": 3.122,
+        "note": "official KAIR weights, sigma=25 model"
+      },
+      "swinir": {
+        "era": 4,
+        "psnr": 30.744260534730955,
+        "ssim": 0.8497887953088036,
+        "lpips": 0.11365564167499542,
+        "seconds": 243.974,
+        "note": "official SwinIR-M weights, gray sigma=25, tiled 256"
+      }
+    }
+  },
+  "denoise_s50_shift": {
+    "noisy": {
+      "psnr": 15.199649372438415,
+      "ssim": 0.14669391679726843
+    },
+    "bm3d_sigma50": {
+      "psnr": 27.791517962107175,
+      "ssim": 0.7285355822631461
+    },
+    "dncnn_trained25": {
+      "psnr": 17.493411396167552,
+      "ssim": 0.19211511848339047
+    },
+    "swinir_trained25": {
+      "psnr": 17.060413051018315,
+      "ssim": 0.1800968890775854
+    }
+  },
+  "impulse": {
+    "density": 0.1,
+    "crop": [
+      250,
+      200,
+      128,
+      128
+    ],
+    "psnr": {
+      "noisy": 14.717524874029822,
+      "mean3": 22.374191542658085,
+      "median3": 29.542408126129377
+    }
+  }
+}

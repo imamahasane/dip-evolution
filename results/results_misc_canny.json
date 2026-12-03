@@ -1,0 +1,7 @@
+{
+  "canny": {
+    "sigma": 1.6,
+    "high_pct": 85,
+    "low_ratio": 0.4
+  }
+}
