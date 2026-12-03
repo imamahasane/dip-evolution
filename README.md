@@ -334,7 +334,7 @@ If this material helps your teaching or research, please cite it (GitHub also re
   author       = {Ahasan Md Imam},
   title        = {The Evolution of Digital Image Processing: From Classical Mathematical Algorithms to AI-Driven Visual Intelligence},
   year         = {2026},
-  howpublished = {\url{https://github.com/<your-username>/dip-evolution}},
+  howpublished = {\url{https://github.com/imamahasane/dip-evolution}},
   note         = {Research presentation, Chongqing University}
 }
 ```
