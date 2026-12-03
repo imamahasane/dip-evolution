@@ -1,0 +1,4 @@
+# Everything in requirements.txt, plus the tools for tests and the speaker-notes export
+-r requirements.txt
+pytest>=7.0
+python-pptx>=0.6.21   # scripts/export_speaker_notes.py

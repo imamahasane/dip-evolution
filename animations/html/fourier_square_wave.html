@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Adding sine waves builds a square wave (slide 13)</title>
+<style>
+  body { margin: 0; min-height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center;
+         background: #fff; font-family: "Times New Roman", Times, serif; color: #000; }
+  h1 { font-weight: 400; font-size: 22px; margin: 0 0 16px; }
+</style>
+</head>
+<body>
+<h1>Adding sine waves builds a square wave (slide 13)</h1>
+<canvas id="c" width="820" height="380"></canvas><script>
+const c=document.getElementById('c'),g=c.getContext('2d');const x0=30,w=760,ym=210,A=120;let k=1,hold=0;
+function txt(q,x,y,col){g.fillStyle=col;g.font='600 24px -apple-system,Segoe UI,Helvetica,Arial,sans-serif';g.fillText(q,x,y)}
+function draw(){g.fillStyle='#F4F6FA';g.fillRect(0,0,820,380);
+g.strokeStyle='#D5DCE6';g.lineWidth=2;g.beginPath();g.moveTo(x0,ym);g.lineTo(x0+w,ym);g.stroke();
+g.beginPath();for(let p=0;p<=w;p++){const t=p/w*4*Math.PI;const v=Math.sin(t)>=0?1:-1;p?g.lineTo(x0+p,ym-v*A):g.moveTo(x0+p,ym-v*A)}g.strokeStyle='#94A3B8';g.lineWidth=2;g.stroke();
+for(let m=1;m<=k;m+=2){g.beginPath();for(let p=0;p<=w;p++){const t=p/w*4*Math.PI;const v=4/Math.PI*Math.sin(m*t)/m;p?g.lineTo(x0+p,ym-v*A):g.moveTo(x0+p,ym-v*A)}g.strokeStyle='rgba(180,83,9,.22)';g.lineWidth=1.5;g.stroke()}
+g.beginPath();for(let p=0;p<=w;p++){const t=p/w*4*Math.PI;let v=0;for(let m=1;m<=k;m+=2)v+=4/Math.PI*Math.sin(m*t)/m;p?g.lineTo(x0+p,ym-v*A):g.moveTo(x0+p,ym-v*A)}g.strokeStyle='#B45309';g.lineWidth=4;g.stroke();
+txt('sum of '+((k+1)/2)+' sine waves',x0,40,'#000000');txt('target: square wave',x0+470,40,'#000000');txt('overshoot at the jump does not vanish (Gibbs)',x0,370,'#000000');}
+setInterval(()=>{if(hold>0){hold--;return}k+=2;if(k>31){k=1}if(k===31)hold=8;draw()},700);draw();
+</script>
+</body>
+</html>

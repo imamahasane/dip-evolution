@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Median vs mean on a step edge with outliers (slide 11)</title>
+<style>
+  body { margin: 0; min-height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center;
+         background: #fff; font-family: "Times New Roman", Times, serif; color: #000; }
+  h1 { font-weight: 400; font-size: 22px; margin: 0 0 16px; }
+</style>
+</head>
+<body>
+<h1>Median vs mean on a step edge with outliers (slide 11)</h1>
+<canvas id="c" width="840" height="380"></canvas><script>
+const c=document.getElementById('c'),g=c.getContext('2d');const n=56,x0=40,w=780,y0=330,h=230;
+const s=[];for(let i=0;i<n;i++){let v=i<28?0.25:0.75;if(i===9||i===40)v=1.0;if(i===18)v=0.0;if(i===47)v=0.0;s.push(v)}
+const R=2;const mean=[],med=[];for(let i=0;i<n;i++){const win=[];for(let j=-R;j<=R;j++){const k=Math.max(0,Math.min(n-1,i+j));win.push(s[k])}
+mean.push(win.reduce((a,b)=>a+b,0)/win.length);med.push([...win].sort((a,b)=>a-b)[R])}
+const X=i=>x0+i*(w/(n-1)),Y=v=>y0-v*h;let t=0;
+function txt(q,x,y,col){g.fillStyle=col;g.font='600 24px -apple-system,Segoe UI,Helvetica,Arial,sans-serif';g.fillText(q,x,y)}
+function line(arr,upto,col,wd){g.beginPath();for(let i=0;i<=upto;i++){i?g.lineTo(X(i),Y(arr[i])):g.moveTo(X(i),Y(arr[i]))}g.strokeStyle=col;g.lineWidth=wd;g.stroke()}
+function draw(){g.fillStyle='#F4F6FA';g.fillRect(0,0,840,380);
+for(let i=0;i<n;i++){g.fillStyle='#94A3B8';g.beginPath();g.arc(X(i),Y(s[i]),4,0,7);g.fill()}
+const u=Math.min(t,n-1);g.fillStyle='rgba(0,0,0,.08)';g.fillRect(X(Math.max(0,u-R))-6,40,X(Math.min(n-1,u+R))-X(Math.max(0,u-R))+12,y0-30);
+line(mean,u,'#B45309',4);line(med,u,'#0F766E',4);
+txt('noisy samples',40,32,'#000000');txt('mean of 5',300,32,'#B45309');txt('median of 5',480,32,'#0F766E');}
+setInterval(()=>{t++;if(t>n+10)t=0;draw()},140);draw();
+</script>
+</body>
+</html>

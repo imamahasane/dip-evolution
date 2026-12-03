@@ -1,0 +1,18 @@
+# Core (demos and classical experiments)
+numpy>=1.24
+scipy>=1.10
+opencv-python>=4.8
+scikit-image>=0.22
+matplotlib>=3.7
+PyWavelets>=1.4
+pillow>=10.0
+pooch>=1.7            # scikit-image downloads the retina sample image with it
+bm3d>=4.0             # reference BM3D implementation (Era 2)
+PyMaxflow>=1.3        # graph-cut segmentation (Era 2)
+
+# Deep models (Eras 3-4)
+torch>=2.1
+torchvision>=0.16
+timm>=0.9             # needed by the official SwinIR model file
+lpips>=0.1.4          # perceptual metric
+segment-anything>=1.0 # SAM (Era 4)

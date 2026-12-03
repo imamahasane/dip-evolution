@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>A 3×3 kernel sliding over an image (slide 31)</title>
+<style>
+  body { margin: 0; min-height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center;
+         background: #fff; font-family: "Times New Roman", Times, serif; color: #000; }
+  h1 { font-weight: 400; font-size: 22px; margin: 0 0 16px; }
+</style>
+</head>
+<body>
+<h1>A 3×3 kernel sliding over an image (slide 31)</h1>
+<canvas id="c" width="760" height="400"></canvas><script>
+const c=document.getElementById('c'),g=c.getContext('2d');const N=10,S=30,ox=24,oy=62,ox2=430;
+const img=[];for(let r=0;r<N;r++){img.push([]);for(let k=0;k<N;k++){let v=k<5?40:210;if(r>5&&k===3)v=220;img[r].push(v)}}
+const K=[[-1,0,1],[-2,0,2],[-1,0,1]];const out=[];for(let r=0;r<N-2;r++){out.push([]);for(let k=0;k<N-2;k++){let s=0;for(let i=0;i<3;i++)for(let j=0;j<3;j++)s+=K[i][j]*img[r+i][k+j];out[r].push(s)}}
+let step=0;const T=(N-2)*(N-2);
+function txt(t,x,y,col){g.fillStyle=col||'#000000';g.font='600 24px -apple-system,Segoe UI,Helvetica,Arial,sans-serif';g.fillText(t,x,y)}
+function draw(){g.fillStyle='#F4F6FA';g.fillRect(0,0,760,400);txt('input image',ox,48,'#000000');txt('feature map',ox2,48,'#000000');
+for(let r=0;r<N;r++)for(let k=0;k<N;k++){const v=img[r][k];g.fillStyle=`rgb(${v},${v},${v})`;g.fillRect(ox+k*S,oy+r*S,S-2,S-2)}
+const s=Math.min(step,T-1),r0=Math.floor(s/(N-2)),k0=s%(N-2);
+for(let i=0;i<=s&&i<T;i++){const rr=Math.floor(i/(N-2)),kk=i%(N-2);const v=Math.max(-1,Math.min(1,out[rr][kk]/700));const a=Math.abs(v);
+g.fillStyle=v>=0?`rgba(109,40,217,${0.15+0.85*a})`:`rgba(180,83,9,${0.15+0.85*a})`;g.fillRect(ox2+(kk+1)*S,oy+(rr+1)*S,S-2,S-2)}
+g.strokeStyle='#D5DCE6';g.lineWidth=2;g.strokeRect(ox2+S-2,oy+S-2,(N-2)*S+2,(N-2)*S+2);
+g.strokeStyle='#6D28D9';g.lineWidth=4;g.strokeRect(ox+k0*S-3,oy+r0*S-3,3*S+4,3*S+4);
+g.strokeRect(ox2+(k0+1)*S-3,oy+(r0+1)*S-3,S+4,S+4);
+g.beginPath();g.moveTo(ox+(k0+3)*S+2,oy+(r0+1.5)*S);g.lineTo(ox2+(k0+1)*S-6,oy+(r0+1.5)*S);g.strokeStyle='rgba(109,40,217,.55)';g.lineWidth=2;g.stroke();
+txt("3×3 kernel  =  Sobel-x",ox,394,"#6D28D9");}
+function tick(){step++;if(step>T+8)step=0;draw()}draw();setInterval(tick,260);
+</script>
+</body>
+</html>
